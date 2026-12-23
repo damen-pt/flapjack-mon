@@ -1,4 +1,4 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="assets/flapjack.png" width="64" height="64" alt="">
 
 **Development**
 Note: Flapmon is in early development. Do not use in production.
