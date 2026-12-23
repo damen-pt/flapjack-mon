@@ -1,0 +1,12 @@
+## Managed by Flapjack (overlay "logging"). Evidence of privilege
+## escalation for flapmon; loaded by augenrules. The lab is aarch64 (b64);
+## x86_64 nodes want the same lines with arch=b32 as well.
+
+# A setuid-root program run by someone who logged in as an ordinary user:
+# their real uid stays theirs, the effective uid becomes root. sudo, su and
+# passwd do this by design (flapmon expects them); a setuid shell doesn't.
+-a always,exit -F arch=b64 -S execve,execveat -C uid!=euid -F euid=0 -F auid>=1000 -F auid!=unset -k priv_exec
+
+# A setuid or setgid bit being set (chmod u+s / g+s): a way back in later.
+-a always,exit -F arch=b64 -S fchmodat -F a2&06000 -k setuid_chmod
+-a always,exit -F arch=b64 -S fchmod -F a1&06000 -k setuid_chmod

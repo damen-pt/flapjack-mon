@@ -1,0 +1,28 @@
+{
+  "state_dir": "/var/lib/flapmon",
+  "sources": [
+    { "type": "kafka", "brokers": ["kafka01:9092"], "topics": ["logs.raw"], "group": "flapmon", "start": "earliest",
+      "source": "fjlab", "map": { "drop": ["_HOSTNAME", "SYSLOG_IDENTIFIER", "PRIORITY", "SYSLOG_FACILITY", "_PID"] } },
+    { "type": "http", "listen": ":8514" }
+  ],
+  "enrich": { "labels_file": "labels.json" },
+  "detectors": [
+    { "type": "rules" },
+    { "type": "template.new", "learn": "24h" },
+    { "type": "template.rate" },
+    { "type": "peer.outlier" }
+  ],
+  "activity": { "idle": "30m" },
+  "export": {
+    "cluster": "fjlab",
+    "to": [
+      { "type": "kafka", "brokers": ["kafka01:9092"], "topics": { "event": "flapmon.events", "activity": "flapmon.activity" } },
+      { "type": "jsonl", "dir": "/var/lib/flapmon/export" }
+    ]
+  },
+  "sinks": [
+    { "type": "jsonl", "path": "/var/log/flapmon/alerts.jsonl" },
+    { "type": "kafka", "brokers": ["kafka01:9092"], "topic": "flapmon.alerts" }
+  ],
+  "api": { "listen": "127.0.0.1:8515" }
+}

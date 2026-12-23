@@ -1,0 +1,24 @@
+{
+  "state_dir": "../.flapmon",
+  "log_level": "info",
+  "sources": [
+    { "type": "http",   "listen": ":8514" },
+    { "type": "syslog", "listen": "udp://:5514" },
+    { "type": "syslog", "listen": "tcp://:5514" }
+  ],
+  "enrich": {
+    "labels_file": "labels.json",
+    "node_pattern": "^(?P<rack>r\\d+)n\\d+$"
+  },
+  "ring": { "retain": "60m", "max_bytes": "1GiB" },
+  "detectors": [
+    { "type": "rules", "dir": "rules.d" },
+    { "type": "template.new", "learn": "1h" },
+    { "type": "template.rate" },
+    { "type": "peer.outlier" }
+  ],
+  "alerts": { "retention": "180d" },
+  "sinks": [
+    { "type": "jsonl", "path": "../.flapmon/alerts.jsonl" }
+  ]
+}

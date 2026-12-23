@@ -1,0 +1,32 @@
+# Podman Quadlet unit: copy to /etc/containers/systemd/flapmon.container,
+# then `systemctl daemon-reload && systemctl start flapmon`.
+#
+# Host networking lets Flapmon reach a llama-server bound to 127.0.0.1 and
+# see real client addresses on the syslog port. The config is a host file;
+# state lives in the flapmon-state volume (podman volume inspect it, or run
+# `podman exec flapmon flapmon alerts`).
+
+[Unit]
+Description=Flapmon log watcher
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=flapmon
+Image=localhost/flapmon:latest
+Network=host
+Volume=/etc/flapmon:/etc/flapmon:ro,Z
+Volume=flapmon-state:/var/lib/flapmon:U,Z
+Tmpfs=/tmp
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+Environment=TMPDIR=/tmp
+
+[Service]
+Restart=on-failure
+# Flapmon saves miner and detector state on SIGTERM; give it time.
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

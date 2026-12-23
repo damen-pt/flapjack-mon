@@ -1,0 +1,53 @@
+[
+ {
+  "name": "qwen3-4b/gpu",
+  "screen": "qwen3-4b-instruct",
+  "explain": "qwen3-4b-instruct"
+ },
+ {
+  "name": "qwen3-4b/cpu",
+  "screen": "qwen3-4b-cpu",
+  "explain": "qwen3-4b-cpu"
+ },
+ {
+  "name": "granite-h-tiny/gpu",
+  "screen": "granite-4.0-h-tiny",
+  "explain": "granite-4.0-h-tiny"
+ },
+ {
+  "name": "lfm2-1.2b/cpu",
+  "screen": "lfm2-1.2b",
+  "explain": "lfm2-1.2b"
+ },
+ {
+  "name": "granite-micro/cpu",
+  "screen": "granite-4.0-micro",
+  "explain": "granite-4.0-micro"
+ },
+ {
+  "name": "granite-h-tiny/gpu+inj+q35",
+  "screen": "granite-4.0-h-tiny",
+  "explain": "granite-4.0-h-tiny",
+  "inject": "granite-4.0-h-tiny",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ },
+ {
+  "name": "granite-micro/cpu+inj+q35(gpu)",
+  "screen": "granite-4.0-micro",
+  "explain": "granite-4.0-micro",
+  "inject": "granite-4.0-micro",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ }
+]

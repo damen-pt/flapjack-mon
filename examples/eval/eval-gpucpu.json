@@ -1,0 +1,134 @@
+{
+ "state_dir": "/tmp/flapmon-eval",
+ "sources": [],
+ "detectors": [],
+ "sinks": [],
+ "triage": {
+  "backends": [
+   {
+    "name": "granite-4.0-h-tiny",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-tiny"
+    ],
+    "managed": {
+     "model": "/models/granite-4.0-h-tiny-Q4_K_M.gguf",
+     "port": 8091,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "qwen3-4b-instruct",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "qwen3-4b-instruct"
+    ],
+    "managed": {
+     "model": "/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "port": 8092,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "qwen3.6-35b-a3b",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "qwen3.6-35b-a3b"
+    ],
+    "managed": {
+     "model": "/models2/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "port": 8095,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}"
+     ]
+    }
+   },
+   {
+    "name": "granite-4.0-micro",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-micro"
+    ],
+    "managed": {
+     "model": "/cpu/granite-4.0-micro-Q4_K_M.gguf",
+     "port": 8302,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "qwen3-4b-cpu",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "qwen3-4b-cpu"
+    ],
+    "managed": {
+     "model": "/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "port": 8306,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "lfm2-1.2b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "lfm2-1.2b"
+    ],
+    "managed": {
+     "model": "/cpu/LFM2-1.2B-Q4_K_M.gguf",
+     "port": 8309,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   }
+  ],
+  "screen": {
+   "models": [
+    "granite-4.0-h-1b"
+   ]
+  },
+  "explain": {
+   "models": [
+    "granite-4.0-h-1b"
+   ],
+   "max_tokens": 400
+  },
+  "timeout": "600s",
+  "queue_timeout": "60m",
+  "context": {
+   "lines": 15,
+   "window": "2m"
+  }
+ }
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "name": "ssh.bruteforce",
+    "kind": "security",
+    "severity": "high",
+    "description": "Repeated failed SSH logins from one source",
+    "app": "^sshd(-session)?$",
+    "match": "(?:Failed (?:password|publickey|keyboard-interactive/pam)|Invalid user) (?:for )?(?:invalid user )?(?P<user>\\S+) from (?P<src_ip>[0-9a-fA-F.:]+)",
+    "threshold": { "count": 10, "window": "60s", "group_by": ["fields.src_ip"] },
+    "summary": "SSH login guessing from {{src_ip}}: {{count}} failures within {{window}} (last user tried: {{user}})"
+  },
+  {
+    "name": "ssh.root_login",
+    "kind": "security",
+    "severity": "medium",
+    "description": "Interactive root login over SSH",
+    "app": "^sshd(-session)?$",
+    "match": "Accepted (?P<method>\\S+) for root from (?P<src_ip>[0-9a-fA-F.:]+)",
+    "threshold": { "count": 1, "window": "1m", "group_by": ["fields.src_ip"] },
+    "summary": "Root logged in over SSH ({{method}}) from {{src_ip}}"
+  },
+  {
+    "name": "access.denied",
+    "kind": "security",
+    "severity": "low",
+    "description": "A login refused without a password guess: by policy (sshd's AllowUsers/AllowGroups, pam_access, PAM account checks such as pam_slurm_adopt when the user has no job on that compute node) or because no key the user offered was accepted. One is a mistake; several, or on an admin node, are someone probing where they may go. The risk score weighs them per user",
+    "app": "^sshd(-session)?$",
+    "match": "User (?P<user>\\S+) from (?P<src_ip>\\S+) not allowed because|Access denied for user (?P<user>\\S+) by PAM account configuration|access denied for user .(?P<user>[^'`\\s]+). from .(?P<src_ip>[^'`\\s]+)|Connection closed by authenticating user (?P<user>\\S+) (?P<src_ip>[0-9a-fA-F.:]+) port \\d+ \\[preauth\\]",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.user"] },
+    "summary": "{{user}} was refused a login on {{node}} (from {{src_ip}})"
+  },
+  {
+    "name": "sudo.failure",
+    "kind": "security",
+    "severity": "medium",
+    "description": "sudo authentication failures or users not in sudoers",
+    "app": "^sudo$",
+    "match": "(?:(?P<user>\\S+) : (?:\\d+ incorrect password attempts?|user NOT in sudoers|command not allowed))|authentication failure; logname=(?P<user>\\S+) .*?user=(?P<target>\\S+)",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.user"] },
+    "summary": "sudo refused or failed for {{user}} on {{node}}"
+  },
+  {
+    "name": "account.created",
+    "kind": "security",
+    "severity": "medium",
+    "description": "A local account or group was created",
+    "app": "^(useradd|groupadd|adduser)$",
+    "match": "new (?:user|group): name=(?P<account>[^,\\s]+)",
+    "summary": "Local account or group {{account}} created on {{node}}"
+  },
+  {
+    "name": "selinux.denied",
+    "kind": "security",
+    "severity": "low",
+    "description": "SELinux denials from one program",
+    "match": "avc:\\s+denied\\s+\\{ (?P<perm>[^}]+) \\}.*comm=\"(?P<comm>[^\"]+)\"",
+    "threshold": { "count": 5, "window": "10m", "group_by": ["fields.comm"] },
+    "summary": "SELinux denied {{perm}} to {{comm}} ({{count}} times in {{window}})"
+  },
+  {
+    "name": "kernel.oom",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "The kernel's OOM killer killed a process",
+    "app": "^kernel$",
+    "match": "Out of memory: Kill(?:ed)? process \\d+ \\((?P<process>[^)]+)\\)|oom-kill:.*task=(?P<task>[^,]+)",
+    "summary": "OOM killer killed {{process}} on {{node}}"
+  },
+  {
+    "name": "kernel.panic",
+    "kind": "anomaly",
+    "severity": "critical",
+    "description": "Kernel panic, BUG, soft lockup or hung task",
+    "app": "^kernel$",
+    "match": "(?i)kernel panic|^BUG: |general protection fault|soft lockup|hard LOCKUP|task (?P<task>\\S+) blocked for more than \\d+ seconds|Call Trace:",
+    "summary": "Kernel fault on {{node}}: {{message}}"
+  },
+  {
+    "name": "kernel.segfault",
+    "kind": "anomaly",
+    "severity": "low",
+    "description": "Repeated segfaults on one node",
+    "app": "^kernel$",
+    "match": "(?P<process>[^\\s\\[]+)\\[\\d+\\]: segfault at",
+    "threshold": { "count": 5, "window": "10m", "group_by": ["node"] },
+    "summary": "{{count}} segfaults on {{node}} within {{window}} (last: {{process}})"
+  },
+  {
+    "name": "hw.mce",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "Machine check or ECC memory error",
+    "match": "(?i)machine check|\\[Hardware Error\\]|EDAC .*(?:\\bCE\\b|\\bUE\\b|error)|mce: .*(?:error|Corrected)",
+    "not": "(?i)machine check (?:architecture supported|reporting enabled)|machine check exception polling timer|In-kernel MCE decoding enabled",
+    "summary": "Hardware error on {{node}}: {{message}}"
+  },
+  {
+    "name": "gpu.xid",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "NVIDIA GPU Xid error",
+    "match": "NVRM: Xid \\((?P<pci>[^)]*)\\): (?P<xid>\\d+)",
+    "summary": "NVIDIA Xid {{xid}} on {{node}} GPU {{pci}}"
+  },
+  {
+    "name": "gpu.amd",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "AMD GPU fault or reset",
+    "app": "^kernel$",
+    "match": "amdgpu .*(?:GPU reset|ring \\S+ timeout|page fault|RAS)",
+    "summary": "AMD GPU fault on {{node}}: {{message}}"
+  },
+  {
+    "name": "fs.error",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "Filesystem or block device I/O error",
+    "match": "EXT4-fs error|XFS \\(\\S+\\): .*(?:[Cc]orruption|metadata I/O error|Filesystem has been shut down)|(?:Buffer )?I/O error,? dev (?P<dev>[\\w-]+)|blk_update_request: I/O error",
+    "summary": "Filesystem/disk error on {{node}}: {{message}}"
+  },
+  {
+    "name": "disk.smart",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "SMART predicts or reports disk failure",
+    "app": "^smartd$",
+    "match": "(?i)FAILURE PREDICTION|Currently unreadable|Offline uncorrectable|SMART Failure",
+    "summary": "Disk failing on {{node}}: {{message}}"
+  },
+  {
+    "name": "nfs.unreachable",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "NFS server not responding",
+    "app": "^kernel$",
+    "match": "nfs: server (?P<server>\\S+) not responding",
+    "threshold": { "count": 1, "window": "1m", "group_by": ["fields.server"] },
+    "summary": "NFS server {{server}} not responding"
+  },
+  {
+    "name": "net.link_down",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "Network link went down",
+    "match": "(?P<iface>[\\w.-]+): (?:NIC )?Link is Down|(?P<port>\\S+): (?:link|Link) down",
+    "summary": "Network link down on {{node}}: {{message}}"
+  },
+  {
+    "name": "systemd.unit_failed",
+    "kind": "anomaly",
+    "severity": "low",
+    "description": "A systemd unit failed",
+    "app": "^systemd$",
+    "match": "(?P<unit>\\S+\\.(?:service|mount|socket|timer)): Failed with result '(?P<result>[^']+)'",
+    "threshold": { "count": 1, "window": "1m", "group_by": ["fields.unit"] },
+    "summary": "systemd unit {{unit}} failed ({{result}})"
+  },
+  {
+    "name": "time.unsynced",
+    "kind": "config",
+    "severity": "low",
+    "description": "Clock synchronisation lost",
+    "app": "^(chronyd|ntpd|systemd-timesyncd)$",
+    "match": "(?i)Can't synchronise|no selectable sources|System clock wrong|time.*(?:not synchroni[sz]ed|unsynchronized)",
+    "summary": "Clock not synchronised on {{node}}: {{message}}"
+  },
+  {
+    "name": "slurm.node_problem",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "slurmd reported a problem",
+    "app": "^slurmd$",
+    "match": "(?i)error: .*(?:Node configuration differs|Unable to register|health check|prolog failed|epilog failed)",
+    "summary": "slurmd on {{node}}: {{message}}"
+    },
+  {
+    "name": "audit.persistence",
+    "kind": "security",
+    "severity": "medium",
+    "description": "An audited change to a file that grants access or survives a reboot: SSH keys, sudoers, cron, systemd units, accounts, PAM, sshd_config, ld.so.preload",
+    "app": "^audit$",
+    "match": "name=\"(?P<path>[^\"]*(?:/\\.ssh/authorized_keys2?|/etc/sudoers(?:\\.d/[^\"]*)?|/etc/cron[^\"]*|/var/spool/cron/[^\"]*|/etc/systemd/system/[^\"]*|/etc/ld\\.so\\.preload|/etc/(?:passwd|shadow|group|gshadow)|/etc/pam\\.d/[^\"]*|/etc/ssh/sshd_config(?:\\.d/[^\"]*)?))\"",
+    "not": "success=no",
+    "threshold": { "count": 1, "window": "1m", "group_by": ["node", "fields.path"] },
+    "summary": "{{path}} changed on {{node}} by {{audit.exe}} (login uid {{audit.auid}})"
+  },
+  {
+    "name": "audit.auth_failure",
+    "kind": "security",
+    "severity": "medium",
+    "description": "Repeated failed PAM authentications outside SSH (su, sudo, login, other services); SSH has its own rules",
+    "app": "^audit$",
+    "match": "acct=\"(?P<acct>[^\"]*)\"",
+    "not": "exe=\"[^\"]*/sshd(?:-session)?\"",
+    "where": { "fields.audit.type": "^USER_AUTH$", "fields.audit.res": "^failed$" },
+    "threshold": { "count": 5, "window": "5m", "group_by": ["node", "fields.acct"] },
+    "summary": "{{count}} failed authentications for {{acct}} on {{node}} within {{window}} ({{audit.exe}})"
+  },
+  {
+    "name": "audit.promiscuous",
+    "kind": "security",
+    "severity": "low",
+    "description": "A network interface entered promiscuous mode (packet capture); container, VM and overlay interfaces don't count",
+    "app": "^audit$",
+    "match": "^ANOM_PROMISCUOUS .*dev=(?P<dev>\\S+) prom=256",
+    "not": "dev=(?:veth|cni|flannel|cali|docker|virbr|vnet|tap|br-|podman|lxc|kube|cilium|genev|vxlan)",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.dev"] },
+    "summary": "{{dev}} on {{node}} entered promiscuous mode"
+  },
+  {
+    "name": "privilege.setuid_crash",
+    "kind": "security",
+    "severity": "high",
+    "description": "A setuid-root program crashed for an ordinary user. They almost never crash on their own; repeated crashes are what a privilege-escalation exploit that races or corrupts the program (Dirty Pipe-style page-cache writes, heap overflows in su/sudo/pkexec) leaves behind",
+    "app": "^systemd-coredump$",
+    "match": "^Process \\d+ \\((?P<prog>su|sudo|sudoedit|pkexec|passwd|chage|chsh|chfn|gpasswd|newgrp|sg|mount|umount|mount\\.nfs|fusermount3?|unix_chkpwd|pam_timestamp_c|crontab|at|ssh-keysign|ksu|polkit-agent-he|Xorg\\.wrap|staprun)\\) of user (?P<uid>\\d+) dumped core",
+    "not": " of user 0 dumped",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.prog", "fields.uid"] },
+    "summary": "setuid-root {{prog}} crashing for {{activity.actor}} (uid {{uid}}) on {{node}}: a privilege-escalation attempt?"
+  },
+  {
+    "name": "audit.setuid_exec",
+    "kind": "security",
+    "severity": "high",
+    "description": "A user gained root's privileges by running a setuid program that isn't one of the usual ones (a setuid shell, interpreter or copied binary). Needs the audit rule -a always,exit -S execve -C uid!=euid -F euid=0 -F auid>=1000 -F auid!=unset -k priv_exec",
+    "app": "^audit$",
+    "match": "key=\"priv_exec\"",
+    "not": "exe=\"/usr/(?:s?bin|libexec)/(?:su|sudo|sudoedit|pkexec|passwd|chage|chsh|chfn|gpasswd|newgrp|sg|mount|umount|mount\\.nfs|fusermount3?|unix_chkpwd|pam_timestamp_check|crontab|at|ksu|staprun|Xorg\\.wrap|polkit-1/polkit-agent-helper-1|openssh/ssh-keysign|dbus-1/dbus-daemon-launch-helper)\"",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.audit.exe", "fields.audit.auid"] },
+    "summary": "{{activity.actor}} ran {{audit.exe}} with root privileges through a setuid bit on {{node}} ({{audit.cmd}})"
+  },
+  {
+    "name": "audit.setuid_chmod",
+    "kind": "security",
+    "severity": "high",
+    "description": "A setuid or setgid bit was set on a file outside a package install: a backdoor left for later. Needs the audit rules -a always,exit -S fchmodat -F a2&06000 -k setuid_chmod (and fchmod with a1)",
+    "app": "^audit$",
+    "match": "key=\"setuid_chmod\"",
+    "not": "success=no|exe=\"/usr/(?:bin/(?:rpm|rpmkeys|dnf|dnf-3|yum|microdnf|python3[.0-9]*)|lib/rpm/[^\"]*)\"",
+    "threshold": { "count": 1, "window": "10m", "group_by": ["node", "fields.audit.name"] },
+    "summary": "setuid/setgid bit set on {{audit.name}} on {{node}} by {{activity.actor}} ({{audit.cmd}})"
+  },
+  {
+    "name": "bmc.critical",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "A BMC reported a critical event over Redfish (power, cooling, memory, drives…)",
+    "app": "^redfish$",
+    "match": ".",
+    "where": { "fields.redfish.severity": "(?i)^critical$" },
+    "threshold": { "count": 1, "window": "1m", "group_by": ["fields.redfish.message_id"] },
+    "summary": "BMC of {{node}}: {{message}}"
+  },
+  {
+    "name": "bmc.warning",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "A BMC reported a warning over Redfish",
+    "app": "^redfish$",
+    "match": ".",
+    "where": { "fields.redfish.severity": "(?i)^warning$" },
+    "threshold": { "count": 1, "window": "10m", "group_by": ["fields.redfish.message_id"] },
+    "summary": "BMC of {{node}}: {{message}}"
+  }
+]

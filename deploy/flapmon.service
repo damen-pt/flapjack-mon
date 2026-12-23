@@ -1,0 +1,28 @@
+[Unit]
+Description=Flapmon log watcher
+Documentation=https://github.com/damen-pt/flapmon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=flapmon
+Group=flapmon
+ExecStart=/usr/local/bin/flapmon run --config /etc/flapmon/flapmon.json
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+# Port 514 without root.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/flapmon /var/log/flapmon
+StateDirectory=flapmon
+LogsDirectory=flapmon
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

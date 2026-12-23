@@ -1,0 +1,20 @@
+# Flapmon container image. The binary is built outside (make dist), so the
+# image is just the static binary on an empty base: no shell, no libc.
+#
+#   make dist
+#   podman build -f deploy/Containerfile --build-arg ARCH=amd64 -t flapmon .
+#
+# Config goes in /etc/flapmon, state (alerts.db, sidecar, miner state) in
+# /var/lib/flapmon. See deploy/flapmon.container for a Quadlet unit.
+
+FROM scratch
+ARG ARCH=amd64
+COPY bin/flapmon-linux-${ARCH} /usr/local/bin/flapmon
+COPY deploy/container.json /etc/flapmon/flapmon.json
+ENV FLAPMON_CONFIG=/etc/flapmon/flapmon.json \
+    FLAPMON_DB=/var/lib/flapmon/alerts.db
+USER 65532:65532
+VOLUME /var/lib/flapmon
+EXPOSE 8514/tcp 5514/tcp 5514/udp
+ENTRYPOINT ["/usr/local/bin/flapmon"]
+CMD ["run"]

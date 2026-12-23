@@ -1,0 +1,41 @@
+# Kafka for the flapmon pipeline test: one broker in KRaft mode (its own
+# controller). Clients connect to 192.168.1.9:9092 (set your host's address
+# in KAFKA_ADVERTISED_LISTENERS); open the port only to the forwarders, e.g.
+#   firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=192.168.1.185/32 port port=9092 protocol=tcp accept'
+# Install: copy to /etc/containers/systemd/, systemctl daemon-reload,
+# systemctl start flapmon-kafka; then create the topics (deploy/kafka/topics.sh).
+[Unit]
+Description=Kafka (flapmon pipeline test)
+After=network-online.target
+
+[Container]
+ContainerName=flapmon-kafka
+Image=docker.io/apache/kafka:3.9.1
+Network=host
+Volume=flapmon-kafka:/var/lib/kafka/data:U
+# A KRaft cluster id, made once:
+#   python3 -c "import uuid,base64;print(base64.urlsafe_b64encode(uuid.uuid4().bytes).decode().rstrip('='))"
+Environment=CLUSTER_ID=REPLACE_ME
+Environment=KAFKA_NODE_ID=1
+Environment=KAFKA_PROCESS_ROLES=broker,controller
+Environment=KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092,CONTROLLER://127.0.0.1:9093
+Environment=KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://192.168.1.9:9092
+Environment=KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+Environment=KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+Environment=KAFKA_CONTROLLER_QUORUM_VOTERS=1@127.0.0.1:9093
+Environment=KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+Environment=KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+Environment=KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1
+Environment=KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0
+Environment=KAFKA_AUTO_CREATE_TOPICS_ENABLE=false
+Environment=KAFKA_NUM_PARTITIONS=6
+Environment=KAFKA_LOG_DIRS=/var/lib/kafka/data
+Environment=KAFKA_LOG_RETENTION_HOURS=72
+Environment=KAFKA_HEAP_OPTS=-Xms1g -Xmx1g
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

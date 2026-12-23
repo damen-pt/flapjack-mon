@@ -1,0 +1,120 @@
+{
+ "state_dir": "/tmp/flapmon-eval",
+ "log_level": "warn",
+ "sources": [],
+ "detectors": [],
+ "sinks": [],
+ "triage": {
+  "backends": [
+   {
+    "name": "granite-4.0-h-tiny",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-tiny"
+    ],
+    "managed": {
+     "model": "/models/granite-4.0-h-tiny-Q4_K_M.gguf",
+     "port": 8091,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "qwen3-4b-instruct",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "qwen3-4b-instruct"
+    ],
+    "managed": {
+     "model": "/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "port": 8092,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "foundation-sec-8b-instruct",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "foundation-sec-8b-instruct"
+    ],
+    "managed": {
+     "model": "/models/Foundation-Sec-8B-Instruct.Q4_K_M.gguf",
+     "port": 8093,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "granite-4.0-h-small",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-small"
+    ],
+    "managed": {
+     "model": "/models/granite-4.0-h-small-Q4_K_M.gguf",
+     "port": 8094,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on"
+     ]
+    }
+   },
+   {
+    "name": "qwen3.6-35b-a3b",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "qwen3.6-35b-a3b"
+    ],
+    "managed": {
+     "model": "/models2/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "port": 8095,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}"
+     ]
+    }
+   }
+  ],
+  "screen": {
+   "models": [
+    "granite-4.0-h-tiny"
+   ]
+  },
+  "explain": {
+   "models": [
+    "granite-4.0-h-tiny"
+   ],
+   "max_tokens": 400
+  },
+  "timeout": "300s",
+  "queue_timeout": "30m",
+  "context": {
+   "lines": 30,
+   "window": "2m"
+  }
+ }
+}

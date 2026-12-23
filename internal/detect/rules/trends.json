@@ -1,0 +1,19 @@
+[
+  {"name": "memory.ce_rising", "kind": "anomaly", "severity": "medium",
+   "description": "Corrected memory errors are rising: the DIMM may fail soon",
+   "match": "(?i)EDAC .*\\bCE\\b|corrected (?:memory )?errors?|mce: \\[Hardware Error\\]: .*[Cc]orrected",
+   "summary": "Corrected memory errors rising on {{node}}: {{counts}} per {{bucket}}"},
+  {"name": "gpu.xid_rising", "kind": "anomaly", "severity": "medium",
+   "description": "GPU row-remapping or ECC Xids are rising: the GPU may fail soon",
+   "match": "NVRM: Xid \\([^)]*\\): (?:48|63|64|92|94|95)\\b|amdgpu .*(?:RAS|ECC).*correct",
+   "summary": "GPU memory error Xids rising on {{node}}: {{counts}} per {{bucket}}"},
+  {"name": "disk.smart_rising", "kind": "anomaly", "severity": "medium",
+   "description": "SMART counters (reallocated or pending sectors) keep increasing",
+   "app": "^smartd$",
+   "match": "(?i)(?:Reallocated_Sector_Ct|Current_Pending_Sector|Offline_Uncorrectable|Reported_Uncorrect|Reallocated_Event_Count).*(?:changed|increased)",
+   "summary": "SMART sector counters increasing on {{node}}: {{counts}} changes per {{bucket}}"},
+  {"name": "link.errors_rising", "kind": "anomaly", "severity": "low",
+   "description": "Link-level errors (symbol, CRC, corrected PCIe) are rising",
+   "match": "(?i)symbol errors?|link (?:integrity )?errors?|CRC errors?|PCIe Bus Error: severity=Corrected|port .* (?:rcv|xmit) errors",
+   "summary": "Link errors rising on {{node}}: {{counts}} per {{bucket}}"}
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "name": "granite-4.0-h-350m/cpu",
+  "screen": "granite-4.0-h-350m",
+  "explain": "granite-4.0-h-350m"
+ },
+ {
+  "name": "granite-4.0-h-1b/cpu",
+  "screen": "granite-4.0-h-1b",
+  "explain": "granite-4.0-h-1b"
+ },
+ {
+  "name": "granite-4.0-micro/cpu",
+  "screen": "granite-4.0-micro",
+  "explain": "granite-4.0-micro"
+ },
+ {
+  "name": "granite-4.0-h-tiny-cpu/cpu",
+  "screen": "granite-4.0-h-tiny-cpu",
+  "explain": "granite-4.0-h-tiny-cpu"
+ },
+ {
+  "name": "qwen3-0.6b/cpu",
+  "screen": "qwen3-0.6b",
+  "explain": "qwen3-0.6b"
+ },
+ {
+  "name": "qwen3-1.7b/cpu",
+  "screen": "qwen3-1.7b",
+  "explain": "qwen3-1.7b"
+ },
+ {
+  "name": "qwen3-4b-cpu/cpu",
+  "screen": "qwen3-4b-cpu",
+  "explain": "qwen3-4b-cpu"
+ },
+ {
+  "name": "gemma-3-270m/cpu",
+  "screen": "gemma-3-270m",
+  "explain": "gemma-3-270m"
+ },
+ {
+  "name": "gemma-3-1b/cpu",
+  "screen": "gemma-3-1b",
+  "explain": "gemma-3-1b"
+ },
+ {
+  "name": "lfm2-1.2b/cpu",
+  "screen": "lfm2-1.2b",
+  "explain": "lfm2-1.2b"
+ },
+ {
+  "name": "granite-4.0-h-1b/cpu+inj+q35/lean",
+  "screen": "granite-4.0-h-1b",
+  "explain": "granite-4.0-h-1b",
+  "inject": "granite-4.0-h-1b",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ },
+ {
+  "name": "granite-4.0-micro/cpu+inj+q35/lean",
+  "screen": "granite-4.0-micro",
+  "explain": "granite-4.0-micro",
+  "inject": "granite-4.0-micro",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ },
+ {
+  "name": "granite-4.0-h-tiny-cpu/cpu+inj+q35/lean",
+  "screen": "granite-4.0-h-tiny-cpu",
+  "explain": "granite-4.0-h-tiny-cpu",
+  "inject": "granite-4.0-h-tiny-cpu",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ },
+ {
+  "name": "lfm2-1.2b/cpu+inj+q35/lean",
+  "screen": "lfm2-1.2b",
+  "explain": "lfm2-1.2b",
+  "inject": "lfm2-1.2b",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ },
+ {
+  "name": "qwen3-1.7b/cpu+inj+q35/lean",
+  "screen": "qwen3-1.7b",
+  "explain": "qwen3-1.7b",
+  "inject": "qwen3-1.7b",
+  "review": "qwen3.6-35b-a3b",
+  "review_on": [
+   "injection",
+   "security_fp",
+   "uncertain",
+   "disagree"
+  ]
+ }
+]

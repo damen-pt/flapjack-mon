@@ -1,0 +1,40 @@
+# Podman Quadlet unit for Flapmon with its own llama-server (built from
+# deploy/Containerfile.llama). Copy to /etc/containers/systemd/, set the
+# model directory and render group below, then
+# `systemctl daemon-reload && systemctl start flapmon-llama`.
+#
+# Use this instead of flapmon.container, not beside it: both bind the same
+# ports and share the flapmon-state volume.
+
+[Unit]
+Description=Flapmon log watcher with its own local model
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=flapmon
+Image=localhost/flapmon:llama
+Network=host
+Volume=/etc/flapmon:/etc/flapmon:ro,Z
+Volume=flapmon-state:/var/lib/flapmon:U,Z
+# Directory holding the .gguf named in the config's managed.model.
+Volume=/opt/models/flapmon:/models:ro,z
+# GPU for Vulkan. GroupAdd must be the host's render group id
+# (`getent group render`), since the container's own group ids differ.
+AddDevice=/dev/dri/renderD128
+GroupAdd=485
+Tmpfs=/tmp
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+Environment=TMPDIR=/tmp HOME=/tmp
+
+[Service]
+Restart=on-failure
+# Model load counts against start-up; stopping saves state and stops
+# llama-server.
+TimeoutStartSec=300
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

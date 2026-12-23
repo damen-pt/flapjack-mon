@@ -1,0 +1,7 @@
+{
+  "paths": {
+    "/etc/rsyslog.conf": {"mode": "0644", "onChange": ["systemctl try-restart rsyslog"]},
+    "/etc/audit/rules.d/flapmon.rules": {"mode": "0600", "onChange": ["augenrules --load"]},
+    "/etc/audit/plugins.d/syslog.conf": {"mode": "0640", "onChange": ["systemctl kill --signal=SIGHUP auditd"]}
+  }
+}

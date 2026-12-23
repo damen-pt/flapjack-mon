@@ -1,0 +1,26 @@
+[
+  {"name": "ssh.guess_then_login", "kind": "security", "severity": "critical",
+   "description": "Many failed SSH logins from one address, then a successful one: a guessed password",
+   "key": ["src_ip"], "window": "30m",
+   "steps": [
+     {"app": "^sshd(-session)?$", "match": "(?:Failed (?:password|publickey|keyboard-interactive/pam)|Invalid user) .*?from (?P<src_ip>[0-9a-fA-F.:]+)", "count": 5},
+     {"app": "^sshd(-session)?$", "match": "Accepted \\S+ for (?P<user>\\S+) from (?P<src_ip>[0-9a-fA-F.:]+)"}
+   ],
+   "summary": "{{src_ip}} logged in as {{user}} after repeated failed attempts"},
+  {"name": "login_then_persistence", "kind": "security", "severity": "high",
+   "description": "A user logged in, became root, then changed something that survives a reboot (cron, SSH keys, services, accounts)",
+   "key": ["user"], "window": "1h",
+   "steps": [
+     {"app": "^sshd(-session)?$", "match": "Accepted \\S+ for (?P<user>[\\w.-]+) from (?P<src_ip>\\S+)"},
+     {"app": "^(sudo|su)$", "match": "^\\s*(?P<user>[\\w.-]+) : .*COMMAND=|session opened for user root(?:\\(uid=0\\))? by (?P<user>[\\w.-]+)"},
+     {"app": "^(sudo|crontab)$", "match": "^\\s*(?P<user>[\\w.-]+) : .*COMMAND=.*(?:authorized_keys|crontab|systemctl (?:enable|daemon-reload)|useradd|usermod|/etc/cron|/etc/sudoers|/etc/ld\\.so\\.preload|/etc/systemd/system)|^\\((?P<user>[\\w.-]+)\\) (?:REPLACE|BEGIN EDIT)"}
+   ],
+   "summary": "{{user}} logged in from {{src_ip}}, became root and changed persistence ({{node}})"},
+  {"name": "ssh.login_spread", "kind": "security", "severity": "medium", "disabled": true,
+   "description": "One user logging in to many nodes in a short time: possible lateral movement (off by default: MPI over ssh does this too)",
+   "key": ["user"], "window": "10m",
+   "steps": [
+     {"app": "^sshd(-session)?$", "match": "Accepted \\S+ for (?P<user>[\\w.-]+) from", "count": 5, "distinct_nodes": 5}
+   ],
+   "summary": "{{user}} logged in to {{nodes_count}} nodes within {{window}}"}
+]

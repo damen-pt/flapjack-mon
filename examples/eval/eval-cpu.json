@@ -1,0 +1,225 @@
+{
+ "state_dir": "/tmp/st",
+ "sources": [],
+ "detectors": [],
+ "sinks": [],
+ "triage": {
+  "backends": [
+   {
+    "name": "granite-4.0-h-350m",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-350m"
+    ],
+    "managed": {
+     "model": "/cpu/granite-4.0-h-350m-Q4_K_M.gguf",
+     "port": 8300,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "granite-4.0-h-1b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-1b"
+    ],
+    "managed": {
+     "model": "/cpu/granite-4.0-h-1b-Q4_K_M.gguf",
+     "port": 8301,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "granite-4.0-micro",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-micro"
+    ],
+    "managed": {
+     "model": "/cpu/granite-4.0-micro-Q4_K_M.gguf",
+     "port": 8302,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "granite-4.0-h-tiny-cpu",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "granite-4.0-h-tiny-cpu"
+    ],
+    "managed": {
+     "model": "/models/granite-4.0-h-tiny-Q4_K_M.gguf",
+     "port": 8303,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "qwen3-0.6b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "qwen3-0.6b"
+    ],
+    "managed": {
+     "model": "/cpu/Qwen3-0.6B-Q4_K_M.gguf",
+     "port": 8304,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": [
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}"
+     ]
+    }
+   },
+   {
+    "name": "qwen3-1.7b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "qwen3-1.7b"
+    ],
+    "managed": {
+     "model": "/cpu/Qwen3-1.7B-Q4_K_M.gguf",
+     "port": 8305,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": [
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}"
+     ]
+    }
+   },
+   {
+    "name": "qwen3-4b-cpu",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "qwen3-4b-cpu"
+    ],
+    "managed": {
+     "model": "/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "port": 8306,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "gemma-3-270m",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "gemma-3-270m"
+    ],
+    "managed": {
+     "model": "/cpu/gemma-3-270m-it-Q8_0.gguf",
+     "port": 8307,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "gemma-3-1b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "gemma-3-1b"
+    ],
+    "managed": {
+     "model": "/cpu/gemma-3-1b-it-Q4_K_M.gguf",
+     "port": 8308,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "lfm2-1.2b",
+    "kind": "cpu",
+    "slots": 1,
+    "models": [
+     "lfm2-1.2b"
+    ],
+    "managed": {
+     "model": "/cpu/LFM2-1.2B-Q4_K_M.gguf",
+     "port": 8309,
+     "ctx_per_slot": 16384,
+     "gpu_layers": 0,
+     "threads": 16,
+     "start_timeout": "10m",
+     "args": []
+    }
+   },
+   {
+    "name": "qwen3.6-35b-a3b",
+    "kind": "gpu",
+    "slots": 1,
+    "models": [
+     "qwen3.6-35b-a3b"
+    ],
+    "managed": {
+     "model": "/models2/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "port": 8320,
+     "ctx_per_slot": 16384,
+     "start_timeout": "10m",
+     "args": [
+      "--flash-attn",
+      "on",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--ubatch-size",
+      "2048"
+     ]
+    }
+   }
+  ],
+  "screen": {
+   "models": [
+    "granite-4.0-h-1b"
+   ]
+  },
+  "explain": {
+   "models": [
+    "granite-4.0-h-1b"
+   ],
+   "max_tokens": 400
+  },
+  "timeout": "600s",
+  "queue_timeout": "60m",
+  "context": {
+   "lines": 15,
+   "window": "2m"
+  }
+ }
+}

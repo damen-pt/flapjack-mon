@@ -1,0 +1,4 @@
+<clickhouse>
+  <!-- Loopback only: reach it from elsewhere through ssh. -->
+  <listen_host replace="replace">127.0.0.1</listen_host>
+</clickhouse>

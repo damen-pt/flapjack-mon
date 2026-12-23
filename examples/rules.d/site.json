@@ -1,0 +1,20 @@
+[
+  {
+    "name": "site.lustre_error",
+    "kind": "anomaly",
+    "severity": "high",
+    "description": "Lustre client or server error",
+    "match": "LustreError: (?P<code>[\\w-]+):",
+    "threshold": { "count": 3, "window": "5m", "group_by": ["node"] },
+    "summary": "{{count}} Lustre errors on {{node}} in {{window}} (code {{code}})"
+  },
+  {
+    "name": "site.ib_port_error",
+    "kind": "anomaly",
+    "severity": "medium",
+    "description": "InfiniBand / mlx5 port module problem",
+    "app": "^kernel$",
+    "match": "mlx5_core \\S+ Port module event\\[error\\]",
+    "summary": "InfiniBand port module error on {{node}}"
+  }
+]

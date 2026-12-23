@@ -1,0 +1,11 @@
+/var/log/flapmon/alerts.jsonl {
+    weekly
+    rotate 12
+    compress
+    delaycompress
+    missingok
+    notifempty
+    postrotate
+        systemctl kill -s HUP flapmon.service >/dev/null 2>&1 || true
+    endscript
+}

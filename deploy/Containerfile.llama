@@ -1,0 +1,24 @@
+# Flapmon with its own llama-server: the llama.cpp server image plus the
+# static flapmon binary. Flapmon starts and supervises llama-server for any
+# triage backend with a "managed" block (examples/flapmon-managed.json).
+#
+#   make dist
+#   podman build -f deploy/Containerfile.llama -t localhost/flapmon:llama .
+#
+# LLAMA_IMAGE picks the GPU flavour: server-vulkan (AMD/Intel/NVIDIA via
+# Vulkan; the easy path on Strix Halo), server-rocm, server-cuda, or server
+# (CPU). Pin a build tag (e.g. server-vulkan-b6000) for reproducible images.
+
+ARG LLAMA_IMAGE=ghcr.io/ggml-org/llama.cpp:server-vulkan
+FROM ${LLAMA_IMAGE}
+ARG ARCH=amd64
+COPY bin/flapmon-linux-${ARCH} /usr/local/bin/flapmon
+COPY examples/flapmon-managed.json /etc/flapmon/flapmon.json
+ENV PATH=/app:${PATH} \
+    FLAPMON_CONFIG=/etc/flapmon/flapmon.json \
+    FLAPMON_DB=/var/lib/flapmon/alerts.db
+USER 65532:65532
+VOLUME /var/lib/flapmon
+EXPOSE 8514/tcp 5514/tcp 5514/udp
+ENTRYPOINT ["/usr/local/bin/flapmon"]
+CMD ["run"]

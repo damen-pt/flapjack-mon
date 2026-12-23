@@ -1,0 +1,31 @@
+#!/bin/sh
+# /usr/local/bin/flapmon on a host where flapmon runs in the "flapmon"
+# container: every command, shell completion included, runs inside it,
+# where the config and the alert database are. A terminal gets one too,
+# so tables and colours work.
+run() { podman exec "$@"; }
+as="USER=${SUDO_USER:-$USER}"
+
+# The image has no editor, so `flapmon learn edit CLASS` edits here, on the
+# host, a sheet exported from the container and imported back.
+if [ "$1 $2" = "learn edit" ] && [ $# -eq 3 ]; then
+    case $3 in -*) exec podman exec -i -e "$as" flapmon flapmon "$@" ;; esac
+    sheet=$(mktemp "${TMPDIR:-/tmp}/flapmon-learn.XXXXXX") || exit 1
+    run -i -e "$as" flapmon flapmon learn export "$3" >"$sheet" </dev/null || { rm -f "$sheet"; exit 1; }
+    cp "$sheet" "$sheet.orig"
+    sh -c "${VISUAL:-${EDITOR:-vi}} \"\$1\"" sh "$sheet" || { echo "flapmon: editor failed; nothing changed, your copy is $sheet" >&2; rm -f "$sheet.orig"; exit 1; }
+    if cmp -s "$sheet" "$sheet.orig"; then
+        echo "no changes"
+    elif ! run -i -e "$as" flapmon flapmon learn import - <"$sheet"; then
+        echo "flapmon: nothing changed, your copy is $sheet" >&2
+        rm -f "$sheet.orig"
+        exit 1
+    fi
+    rm -f "$sheet" "$sheet.orig"
+    exit 0
+fi
+
+if [ -t 0 ] && [ -t 1 ]; then
+    exec podman exec -it -e "$as" flapmon flapmon "$@"
+fi
+exec podman exec -i -e "$as" flapmon flapmon "$@"

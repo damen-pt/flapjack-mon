@@ -1,0 +1,432 @@
+{"app": "su(pam_unix)", "message": "session opened for user cyrus by (uid=0)", "severity": "info"}
+{"app": "syslogd 1.4.1", "message": "restart.", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user cyrus", "severity": "info"}
+{"app": "syslogd 1.4.1", "message": "restart.", "severity": "info"}
+{"app": "logrotate", "message": "ALERT exited abnormally with [1]", "severity": "info"}
+{"app": "syslogd 1.4.1", "message": "restart.", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session opened for user news by (uid=0)", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user news", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session opened for user cyrus by (uid=0)", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user cyrus", "severity": "info"}
+{"app": "logrotate", "message": "ALERT exited abnormally with [1]", "severity": "info"}
+{"app": "rpc.statd", "message": "Version 1.0.6 Starting", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session opened for user news by (uid=0)", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-129 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user news", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-148 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session opened for user cyrus by (uid=0)", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-24 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user cyrus", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-232 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "logrotate", "message": "ALERT exited abnormally with [1]", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-17 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session opened for user news by (uid=0)", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-241 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "su(pam_unix)", "message": "session closed for user news", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-26 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 24.54.76.216 (24-54-76-216.bflony.adelphia.net) at Fri Jun 17 07:07:00 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-120 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 24.54.76.216 (24-54-76-216.bflony.adelphia.net) at Fri Jun 17 07:07:00 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-142 has detected an available network connection on network 0.0.0.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 24.54.76.216 (24-54-76-216.bflony.adelphia.net) at Fri Jun 17 07:07:00 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-73 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-252 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-173 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-189 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 24.54.76.216 (24-54-76-216.bflony.adelphia.net) at Fri Jun 17 07:07:02 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-163 has detected an available network connection on network 0.0.0.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 24.54.76.216 (24-54-76-216.bflony.adelphia.net) at Fri Jun 17 07:07:04 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-186 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session opened for user test by (uid=509)", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-205 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session closed for user test", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-155 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Fri Jun 17 20:55:06 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-176 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Fri Jun 17 20:55:06 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-75 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Fri Jun 17 20:55:06 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-9 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-237 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-208 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Fri Jun 17 20:55:07 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-157 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Fri Jun 17 20:55:07 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-139 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:10 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-84 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:10 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-217 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:10 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-214 has detected an available network connection on network 5.5.226.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-202 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-254 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-234 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-244 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:11 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-30 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:11 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-130 has detected an available network connection on network 10.96.0.0 via interface scip0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:11 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-45 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-44 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-151 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:12 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-255 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:12 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-188 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 82.252.162.81 (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:12 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-29 has detected an available network connection on network 0.0.0.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-87 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-203 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-72 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-113 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-152 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-104 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-142 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "cups", "message": "cupsd startup succeeded", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-193 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-139 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-143 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-45 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 222.33.90.199 () at Mon Jun 20 03:40:59 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-106 has detected an available network connection on network 0.0.0.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 222.33.90.199 () at Mon Jun 20 03:40:59 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-7 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "ftpd", "message": "connection from 222.33.90.199 () at Mon Jun 20 03:40:59 2005", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-233 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-23 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-190 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-84 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-19 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-253 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-29 has detected an available network connection on network 10.128.0.0 via interface ee0", "severity": "info"}
+{"app": "unix.hw", "message": "NIFF: node node-240 has detected an available network connection on network 5.5.224.0 via interface alt0", "severity": "info"}
+{"app": "snmpd", "message": "Received SNMP packet(s) from 67.170.148.126", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:30 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:30 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:30 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:31 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:31 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:31 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 210.245.165.136 () at Wed Jun 22 13:16:32 2005", "severity": "info"}
+{"app": "ftpd", "message": "connection from 218.69.108.57 () at Fri Jun 24 18:55:11 2005", "severity": "info"}
+{"app": "cups", "message": "cupsd startup succeeded", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session opened for user test by (uid=509)", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session opened for user test by (uid=509)", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session closed for user test", "severity": "info"}
+{"app": "sshd(pam_unix)", "message": "session closed for user test", "severity": "info"}
+{"app": "cups", "message": "cupsd startup succeeded", "severity": "info"}
+{"app": "gpm", "message": "*** info [mice.c(1766)]:", "severity": "info"}
+{"app": "gpm", "message": "imps2: Auto-detected intellimouse PS/2", "severity": "info"}
+{"app": "login(pam_unix)", "message": "session opened for user root by LOGIN(uid=0)", "severity": "info"}
+{"app": " -- root", "message": "ROOT LOGIN ON tty2", "severity": "info"}
+{"app": "login(pam_unix)", "message": "session closed for user root", "severity": "info"}
+{"app": "udev", "message": "removing device node '/udev/vcsa2'", "severity": "info"}
+{"app": "udev", "message": "removing device node '/udev/vcs2'", "severity": "info"}
+{"app": "udev", "message": "creating device node '/udev/vcs2'", "severity": "info"}
+{"app": "udev", "message": "creating device node '/udev/vcsa2'", "severity": "info"}
+{"app": "udev", "message": "removing device node '/udev/vcs2'", "severity": "info"}
+{"app": "udev", "message": "removing device node '/udev/vcsa2'", "severity": "info"}
+{"app": "udev", "message": "creating device node '/udev/vcs2'", "severity": "info"}
+{"app": "udev", "message": "creating device node '/udev/vcsa2'", "severity": "info"}
+{"app": "gdm-binary", "message": "Couldn't authenticate user", "severity": "info"}
+{"app": "named", "message": "notify question section contains no SOA", "severity": "info"}
+{"app": "named", "message": "notify question section contains no SOA", "severity": "info"}
+{"app": "named", "message": "notify question section contains no SOA", "severity": "info"}
+{"app": "syslog", "message": "syslogd startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "klogd 1.4.1, log source = /proc/kmsg started.", "severity": "info"}
+{"app": "kernel", "message": "Linux version 2.6.5-1.358 (bhcompile@bugs.build.redhat.com) (gcc version 3.3.3 20040412 (Red Hat Linux 3.3.3-7)) #1 Sat May 8 09:04:50 EDT 2004", "severity": "info"}
+{"app": "kernel", "message": "BIOS-provided physical RAM map:", "severity": "info"}
+{"app": "kernel", "message": "BIOS-e820: 0000000000000000 - 00000000000a0000 (usable)", "severity": "info"}
+{"app": "kernel", "message": "BIOS-e820: 00000000000f0000 - 0000000000100000 (reserved)", "severity": "info"}
+{"app": "kernel", "message": "BIOS-e820: 0000000000100000 - 0000000007eae000 (usable)", "severity": "info"}
+{"app": "kernel", "message": "BIOS-e820: 0000000007eae000 - 0000000008000000 (reserved)", "severity": "info"}
+{"app": "kernel", "message": "BIOS-e820: 00000000ffb00000 - 0000000100000000 (reserved)", "severity": "info"}
+{"app": "kernel", "message": "0MB HIGHMEM available.", "severity": "info"}
+{"app": "kernel", "message": "126MB LOWMEM available.", "severity": "info"}
+{"app": "kernel", "message": "zapping low mappings.", "severity": "info"}
+{"app": "syslog", "message": "klogd startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "On node 0 totalpages: 32430", "severity": "info"}
+{"app": "kernel", "message": "DMA zone: 4096 pages, LIFO batch:1", "severity": "info"}
+{"app": "kernel", "message": "Normal zone: 28334 pages, LIFO batch:6", "severity": "info"}
+{"app": "irqbalance", "message": "irqbalance startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "HighMem zone: 0 pages, LIFO batch:1", "severity": "info"}
+{"app": "kernel", "message": "DMI 2.3 present.", "severity": "info"}
+{"app": "kernel", "message": "ACPI disabled because your bios is from 2000 and too old", "severity": "info"}
+{"app": "kernel", "message": "You can enable it with acpi=force", "severity": "info"}
+{"app": "kernel", "message": "Built 1 zonelists", "severity": "info"}
+{"app": "kernel", "message": "Kernel command line: ro root=LABEL=/ rhgb quiet", "severity": "info"}
+{"app": "kernel", "message": "mapped 4G/4G trampoline to ffff3000.", "severity": "info"}
+{"app": "kernel", "message": "Initializing CPU#0", "severity": "info"}
+{"app": "kernel", "message": "CPU 0 irqstacks, hard=02345000 soft=02344000", "severity": "info"}
+{"app": "portmap", "message": "portmap startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "PID hash table entries: 512 (order 9: 4096 bytes)", "severity": "info"}
+{"app": "kernel", "message": "Detected 731.219 MHz processor.", "severity": "info"}
+{"app": "kernel", "message": "Using tsc for high-res timesource", "severity": "info"}
+{"app": "nfslock", "message": "rpc.statd startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "Console: colour VGA+ 80x25", "severity": "info"}
+{"app": "kernel", "message": "Memory: 125312k/129720k available (1540k kernel code, 3860k reserved, 599k data, 144k init, 0k highmem)", "severity": "info"}
+{"app": "kernel", "message": "Calibrating delay loop... 1445.88 BogoMIPS", "severity": "info"}
+{"app": "kernel", "message": "Security Scaffold v1.0.0 initialized", "severity": "info"}
+{"app": "kernel", "message": "SELinux:  Initializing.", "severity": "info"}
+{"app": "kernel", "message": "SELinux:  Starting in permissive mode", "severity": "info"}
+{"app": "kernel", "message": "selinux_register_security:  Registering secondary module capability", "severity": "info"}
+{"app": "kernel", "message": "Capability LSM initialized", "severity": "info"}
+{"app": "rpcidmapd", "message": "rpc.idmapd startup succeeded", "severity": "info"}
+{"app": "kernel", "message": "Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)", "severity": "info"}
+{"app": "kernel", "message": "Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)", "severity": "info"}
+{"app": "kernel", "message": "Mount-cache hash table entries: 512 (order: 0, 4096 bytes)", "severity": "info"}
+{"app": "kernel", "message": "CPU: L1 I cache: 16K, L1 D cache: 16K", "severity": "info"}
+{"app": "kernel", "message": "CPU: L2 cache: 256K", "severity": "info"}
+{"app": "kernel", "message": "Intel machine check architecture supported.", "severity": "info"}
+{"app": "kernel", "message": "Intel machine check reporting enabled on CPU#0.", "severity": "info"}
+{"app": "kernel", "message": "CPU: Intel Pentium III (Coppermine) stepping 06", "severity": "info"}
+{"app": "kernel", "message": "Enabling fast FPU save and restore... done.", "severity": "info"}
+{"app": "kernel", "message": "Enabling unmasked SIMD FPU exception support... done.", "severity": "info"}
+{"app": "kernel", "message": "Checking 'hlt' instruction... OK.", "severity": "info"}
+{"app": "random", "message": "Initializing random number generator:  succeeded", "severity": "info"}
+{"app": "kernel", "message": "POSIX conformance testing by UNIFIX", "severity": "info"}
+{"app": "kernel", "message": "NET: Registered protocol family 16", "severity": "info"}
+{"app": "kernel", "message": "PCI: PCI BIOS revision 2.10 entry at 0xfc0ce, last bus=1", "severity": "info"}
+{"app": "kernel", "message": "PCI: Using configuration type 1", "severity": "info"}
+{"app": "kernel", "message": "mtrr: v2.0 (20020519)", "severity": "info"}
+{"app": "kernel", "message": "ACPI: Subsystem revision 20040326", "severity": "info"}
+{"app": "kernel", "message": "ACPI: Interpreter disabled.", "severity": "info"}
+{"app": "kernel", "message": "Linux Plug and Play Support v0.97 (c) Adam Belay", "severity": "info"}
+{"app": "rc", "message": "Starting pcmcia:  succeeded", "severity": "info"}
+{"app": "kernel", "message": "usbcore: registered new driver usbfs", "severity": "info"}
+{"app": "kernel", "message": "usbcore: registered new driver hub", "severity": "info"}
+{"app": "kernel", "message": "ACPI: ACPI tables contain no PCI IRQ routing entries", "severity": "info"}
+{"app": "kernel", "message": "PCI: Probing PCI hardware", "severity": "info"}
+{"app": "kernel", "message": "PCI: Probing PCI hardware (bus 00)", "severity": "info"}
+{"app": "kernel", "message": "Transparent bridge - 0000:00:1e.0", "severity": "info"}
+{"app": "kernel", "message": "PCI: Using IRQ router PIIX/ICH [8086/2410] at 0000:00:1f.0", "severity": "info"}
+{"app": "sysctl", "message": "kernel.core_uses_pid = 1", "severity": "info"}
+{"app": "hcid", "message": "HCI daemon ver 2.4 started", "severity": "info"}
+{"app": "bluetooth", "message": "hcid startup succeeded", "severity": "info"}
+{"app": "network", "message": "Setting network parameters:  succeeded", "severity": "info"}
+{"app": "bluetooth", "message": "sdpd startup succeeded", "severity": "info"}
+{"app": "sdpd", "message": "sdpd v1.5 started", "severity": "info"}
+{"app": "network", "message": "Bringing up loopback interface:  succeeded", "severity": "info"}
+{"app": "action", "message": "clusterAddMember  (command 1902)", "severity": "info"}
+{"app": "action", "message": "clusterAddMember  (command 1900)", "severity": "info"}
+{"app": "action", "message": "risBoot  (command 1903)", "severity": "info"}
+{"app": "action", "message": "bootGenvmunix  (command 1903)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1911)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1910)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1978)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1967)", "severity": "info"}
+{"app": "action", "message": "wait  (command 1975)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1999)", "severity": "info"}
+{"app": "action", "message": "halt  (command 1982)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1981)", "severity": "info"}
+{"app": "action", "message": "boot  (command 1973)", "severity": "info"}
+{"app": "action", "message": "wait  (command 1973)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2057)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2152)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2154)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2141)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2110)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2160)", "severity": "info"}
+{"app": "action", "message": "halt  (command 2221)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2217)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2217)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2201)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2199)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2183)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2189)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2302)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2270)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2257)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2257)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2316)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2316)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2322)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2354)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2347)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2368)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2392)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2406)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2417)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2423)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2424)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2449)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2464)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2468)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2520)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2517)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2517)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2511)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2513)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2514)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2484)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2625)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2607)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2616)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2619)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2616)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2616)", "severity": "info"}
+{"app": "action", "message": "boot  (command 2602)", "severity": "info"}
+{"app": "action", "message": "wait  (command 2582)", "severity": "info"}
+{"app": "boot_cmd", "message": "Command has completed successfully", "severity": "info"}
+{"app": "boot_cmd", "message": "Command has completed successfully", "severity": "info"}
+{"app": "boot_cmd", "message": "Command has completed successfully", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D3 and nodes:node-[104-127] child of command 1963", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D4 and nodes:node-[136-159] child of command 1964", "severity": "info"}
+{"app": "shutdown_cmd", "message": "Targeting domains:node-D7 and nodes:node-[224\\ 228\\ 232]", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D4 and nodes:node-[128-135] child of command 2401", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D0 and nodes:node-[8-31] child of command 2489", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D0 and nodes:node-0", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D[0\\ 5] and nodes:node-[27\\ 191]", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D2 and nodes:node-[64-95] child of command 3488", "severity": "info"}
+{"app": "boot_cmd", "message": "Targeting domains:node-D2 and nodes:node-84", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage234", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1412", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1024", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1534", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1231", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage934", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage131", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1144", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage444", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage141", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1622", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1612", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1622", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1542", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1644", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage242", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1031", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1331", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage742", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage221", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage622", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage112", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1432", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage142", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage742", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1231", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage1311", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage411", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage132", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage832", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage531", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: There is no server for ServerFileSystem domain storage321", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4245 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 11637 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4245 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4470 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4166 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4530 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3375 4192 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3391 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3391 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3391 **** 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3534 3391 4299 3515 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3552 3391 **** 3515 3497 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3552 3552 3391 **** 3515 3497 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 **** 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 **** 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 4272 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 4470 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 **** 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "Fan speeds ( 3534 3534 3375 4115 3497 3479 )", "severity": "info"}
+{"app": "switch_module", "message": "power/control problem", "severity": "info"}
+{"app": "switch_module", "message": "Link ok", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root14_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root10_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root22_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root13_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root26_tmp is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root7_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root1_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root22_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root3_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root25_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root26_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ServerFileSystem: ServerFileSystem domain root22_local is full", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain cluster_root_backup is no longer served by node node-96", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root_domain is no longer served by node node-160", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root3_domain is no longer served by node node-128", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root9_domain is no longer served by node node-224", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root10_domain is no longer served by node node-224", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root28_domain is no longer served by node node-96", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root30_domain is no longer served by node node-0", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root26_domain is no longer served by node node-57", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root29_local is no longer served by node node-28", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root12_domain is no longer served by node node-11", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root5_domain is no longer served by node node-196", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root28_domain is no longer served by node node-187", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root5_tmp is no longer served by node node-228", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain storage1422 is no longer served by node node-245", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain storage343 is no longer served by node node-11", "severity": "info"}
+{"app": "clusterfilesystem", "message": "ClusterFileSystem: ServerFileSystem domain root19_domain is no longer served by node node-114", "severity": "info"}
+{"app": "partition", "message": "running", "severity": "info"}
+{"app": "partition", "message": "running", "severity": "info"}
+{"app": "partition", "message": "running", "severity": "info"}
+{"app": "partition", "message": "blocked", "severity": "info"}
+{"app": "partition", "message": "blocked", "severity": "info"}
+{"app": "node", "message": "configured out", "severity": "info"}
+{"app": "node", "message": "configured out", "severity": "info"}
+{"app": "domain", "message": "inconsistent nodesets node-160 0x0001edfe <ok> node-161 0x1001fdfe <ok> node-162 0x1001fdfe <ok> node-163 0x1001fdfe <ok>", "severity": "info"}
+{"app": "node", "message": "configured out", "severity": "info"}
+{"app": "node", "message": "active", "severity": "info"}
+{"app": "domain", "message": "inconsistent nodesets node-32 0x00000002 <ok> node-34 0x000001fe <ok> node-33 0x000001fe <ok> node-35 0x000001fe <ok>", "severity": "info"}
+{"app": "node", "message": "active", "severity": "info"}
+{"app": "partition", "message": "blocked", "severity": "info"}
+{"app": "tserver", "message": "not-responding", "severity": "info"}
+{"app": "node", "message": "active", "severity": "info"}
+{"app": "domain", "message": "inconsistent nodesets node-1 0x000001fc <ok> node-2 0x000001fc <ok> node-7 0x000001fc <ok> node-4 0x000001fc <ok> node-6 0x000001fc <ok> node-5 0x000001fc <ok> node-3 0x000001fc <ok> node-14 0x0003fdfc <ok> node-13 0x0003fdfc <ok> node-12 0x0003fdfc <ok> node-10 0x0003fdfc <ok> node-16 0x0003fdfc <ok> node-15 0x0003fdfc <ok>", "severity": "info"}
+{"app": "partition", "message": "starting", "severity": "info"}
+{"app": "partition", "message": "closing", "severity": "info"}
+{"app": "domain", "message": "inconsistent nodesets node-31 0x1fffffffe <ok> node-0 0xfffffffe <ok> node-1 0xfffffffe <ok> node-2 0xfffffffe <ok> node-30 0xfffffffe <ok>", "severity": "info"}
+{"app": "gige", "message": "normal", "severity": "info"}
+{"app": "gige", "message": "normal", "severity": "info"}
+{"app": "gige", "message": "normal", "severity": "info"}
+{"app": "node", "message": "ambient=30", "severity": "info"}
+{"app": "node", "message": "ambient=30", "severity": "info"}
+{"app": "node", "message": "ambient=31", "severity": "info"}
+{"app": "node", "message": "ambient=30", "severity": "info"}
+{"app": "node", "message": "ambient=29", "severity": "info"}
+{"app": "node", "message": "ambient=26", "severity": "info"}
+{"app": "node", "message": "ambient=32", "severity": "info"}
+{"app": "node", "message": "ambient=29", "severity": "info"}
+{"app": "node", "message": "ambient=33", "severity": "info"}
+{"app": "node", "message": "ambient=28", "severity": "info"}
+{"app": "node", "message": "ambient=31", "severity": "info"}
+{"app": "node", "message": "ambient=33", "severity": "info"}
+{"app": "node", "message": "ambient=31", "severity": "info"}
+{"app": "node", "message": "ambient=26", "severity": "info"}
+{"app": "node", "message": "ambient=29", "severity": "info"}
+{"app": "node", "message": "ambient=27", "severity": "info"}
+{"app": "node", "message": "ambient=26", "severity": "info"}
+{"app": "node", "message": "ambient=34", "severity": "info"}
+{"app": "node", "message": "ambient=32", "severity": "info"}
+{"app": "node", "message": "ambient=33", "severity": "info"}
+{"app": "node", "message": "ambient=35", "severity": "info"}
+{"app": "node", "message": "ambient=34", "severity": "info"}
+{"app": "node", "message": "ambient=35", "severity": "info"}
+{"app": "node", "message": "ambient=35", "severity": "info"}
+{"app": "node", "message": "ambient=28", "severity": "info"}
+{"app": "node", "message": "ambient=27", "severity": "info"}
+{"app": "node", "message": "ambient=32", "severity": "info"}
+{"app": "node", "message": "ambient=28", "severity": "info"}
+{"app": "node", "message": "ambient=27", "severity": "info"}
+{"app": "node", "message": "ambient=36", "severity": "info"}
+{"app": "node", "message": "ambient=36", "severity": "info"}
+{"app": "node", "message": "ambient=25", "severity": "info"}
+{"app": "node", "message": "ambient=34", "severity": "info"}
+{"app": "node", "message": "ambient=23", "severity": "info"}
+{"app": "node", "message": "ambient=25", "severity": "info"}
+{"app": "node", "message": "ambient=24", "severity": "info"}
+{"app": "node", "message": "ambient=25", "severity": "info"}
+{"app": "node", "message": "ambient=36", "severity": "info"}
+{"app": "node", "message": "ambient=24", "severity": "info"}
+{"app": "node", "message": "ambient=24", "severity": "info"}
+{"app": "node", "message": "ambient=37", "severity": "info"}
+{"app": "switch_module", "message": "Link ok", "severity": "info"}
+{"app": "switch_module", "message": "Link ok", "severity": "info"}

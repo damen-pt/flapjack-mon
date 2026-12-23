@@ -1,0 +1,18 @@
+{
+  "state_dir": "/var/lib/flapmon",
+  "log_level": "info",
+  "sources": [
+    { "type": "http",   "listen": ":8514" },
+    { "type": "syslog", "listen": "udp://:5514" },
+    { "type": "syslog", "listen": "tcp://:5514" }
+  ],
+  "ring": { "retain": "60m", "max_bytes": "1GiB" },
+  "detectors": [
+    { "type": "rules", "dir": "/etc/flapmon/rules.d" },
+    { "type": "template.new", "learn": "24h" },
+    { "type": "template.rate" }
+  ],
+  "sinks": [
+    { "type": "jsonl", "path": "/var/lib/flapmon/alerts.jsonl" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    { "match": "r0[1-2]n*", "labels": { "class": "compute" } },
+    { "match": "gpu*",      "labels": { "class": "gpu" } }
+  ],
+  "nodes": {
+    "r02n02": { "class": "gpu", "role": "ai-dev" }
+  }
+}

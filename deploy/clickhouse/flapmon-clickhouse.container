@@ -1,0 +1,25 @@
+# ClickHouse for the flapmon pipeline test: the cold store. It reads the
+# Kafka topics itself (Kafka engine). Loopback only (8123 HTTP, 9000 native).
+# Needs /etc/flapmon/clickhouse.env (mode 0600: CLICKHOUSE_DB, CLICKHOUSE_USER,
+# CLICKHOUSE_PASSWORD, CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1) and listen.xml
+# in /etc/flapmon/clickhouse/. Then load the schema:
+#   sed s/KAFKA_BROKERS/host:9092/ schema.sql | podman exec -i flapmon-clickhouse clickhouse-client --user flapmon --password ... -n
+[Unit]
+Description=ClickHouse (flapmon pipeline test)
+After=network-online.target flapmon-kafka.service
+
+[Container]
+ContainerName=flapmon-clickhouse
+Image=docker.io/clickhouse/clickhouse-server:25.8
+Network=host
+Volume=flapmon-clickhouse:/var/lib/clickhouse
+Volume=/etc/flapmon/clickhouse/listen.xml:/etc/clickhouse-server/config.d/listen.xml:ro,Z
+EnvironmentFile=/etc/flapmon/clickhouse.env
+Ulimit=nofile=262144:262144
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

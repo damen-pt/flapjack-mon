@@ -1,0 +1,146 @@
+{
+  "state_dir": "/var/lib/flapmon",
+  "log_level": "info",
+  "sources": [
+    {
+      "type": "http",
+      "listen": ":8514"
+    },
+    {
+      "type": "syslog",
+      "listen": "udp://:5514"
+    },
+    {
+      "type": "syslog",
+      "listen": "tcp://:5514"
+    }
+  ],
+  "ring": {
+    "retain": "60m",
+    "max_bytes": "1GiB"
+  },
+  "detectors": [
+    {
+      "type": "rules",
+      "dir": "/etc/flapmon/rules.d"
+    },
+    {
+      "type": "template.new",
+      "learn": "24h"
+    },
+    {
+      "type": "template.rate"
+    },
+    {
+      "type": "slurm"
+    },
+    {
+      "type": "trend"
+    },
+    {
+      "type": "sequence"
+    },
+    {
+      "type": "logins"
+    }
+  ],
+  "sinks": [
+    {
+      "type": "jsonl",
+      "path": "/var/lib/flapmon/alerts.jsonl"
+    }
+  ],
+  "triage": {
+    "backends": [
+      {
+        "name": "tiny",
+        "kind": "gpu",
+        "slots": 2,
+        "models": [
+          "granite-4.0-h-tiny"
+        ],
+        "managed": {
+          "model": "/models/granite-4.0-h-tiny-Q4_K_M.gguf",
+          "port": 8090,
+          "ctx_per_slot": 16384,
+          "args": [
+            "--flash-attn",
+            "on"
+          ]
+        }
+      },
+      {
+        "name": "reviewer",
+        "kind": "gpu",
+        "slots": 1,
+        "models": [
+          "qwen3.6-35b-a3b"
+        ],
+        "managed": {
+          "model": "/models/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+          "port": 8091,
+          "ctx_per_slot": 16384,
+          "on_demand": true,
+          "idle_stop": "15m",
+          "start_timeout": "10m",
+          "args": [
+            "--flash-attn",
+            "on",
+            "--chat-template-kwargs",
+            "{\"enable_thinking\":false}"
+          ]
+        }
+      }
+    ],
+    "screen": {
+      "models": [
+        "granite-4.0-h-tiny"
+      ]
+    },
+    "explain": {
+      "models": [
+        "granite-4.0-h-tiny"
+      ]
+    },
+    "inject": {
+      "models": [
+        "granite-4.0-h-tiny"
+      ]
+    },
+    "review": {
+      "models": [
+        "qwen3.6-35b-a3b"
+      ],
+      "on": [
+        "injection",
+        "security_fp",
+        "uncertain",
+        "disagree"
+      ],
+      "investigate": {
+        "max_steps": 2
+      }
+    },
+    "context": {
+      "lines": 15,
+      "nodes": 2
+    },
+    "timeout": "120s",
+    "queue_timeout": "15m"
+  },
+  "alerts": {
+    "store_first": true,
+    "incidents": {
+      "window": "10m"
+    },
+    "runbooks": [
+      {
+        "match": "rule:gpu.*",
+        "text": "https://wiki.example/runbooks/gpu-xid"
+      }
+    ]
+  },
+  "api": {
+    "listen": "127.0.0.1:8515"
+  }
+}
